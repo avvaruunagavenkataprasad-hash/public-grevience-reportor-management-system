@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <meta name="description" content="A citizen-first public grievance reporting and management demo portal.">
+  <title>Public Grievance Portal</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="notice-bar"><span><span class="notice-dot"></span> A better way to make your voice heard</span><span class="demo-note"><span aria-hidden="true">ⓘ</span> Demo portal · Not an official government service</span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="CivicDesk home">
+        <img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">
+        <span class="brand-text"><strong>CivicDesk</strong><small>PUBLIC GRIEVANCE PORTAL</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a class="active" href="#home">Overview</a>
+        <a href="#grievances">My grievances</a>
+        <a href="#how-it-works">How it works</a>
+        <button class="button button-outline nav-signin" data-open-login>Sign in</button>
+        <button class="button button-outline nav-track" data-open-track>Track a report</button>
+        <button class="button button-primary nav-report" data-open-report><span aria-hidden="true">＋</span> Report an issue</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="home">
+    <section class="welcome-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR COMMUNITY, YOUR VOICE</div><h1>Good morning, <span>neighbour.</span></h1><p>Let's make our community a better place, together.</p></div>
+      <div class="welcome-actions">
+        <button class="notification-button" id="notificationButton" type="button" data-open-notifications aria-haspopup="dialog" aria-controls="notificationsModal" aria-label="Notifications, no unread updates">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span>Updates</span><span class="notification-badge hidden" id="notificationBadge"></span>
+        </button>
+        <div class="date-pill"><span class="calendar-icon" aria-hidden="true">▦</span><span id="todayDate"></span></div>
+      </div>
+    </section>
+
+    <section class="hero-card" aria-labelledby="heroTitle">
+      <div class="hero-copy"><div class="hero-kicker"><span class="hero-pulse"></span> CIVICDESK IS HERE FOR YOU</div><h2 id="heroTitle">See something that<br class="desktop-break"> needs attention?</h2><p>From a flickering streetlight to overflowing bins, let us know and we'll make sure it reaches the right team.</p><button class="button button-white" data-open-report>Report a community issue <span aria-hidden="true">↗</span></button><div class="hero-reassurance"><span aria-hidden="true">✓</span> Takes about 2 minutes <i></i> Follow every update</div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div><div class="art-ground"></div><div class="art-house house-back"><div class="house-roof"></div><div class="house-body"><i></i><i></i><b></b></div></div><div class="art-house house-front"><div class="house-roof"></div><div class="house-body"><i></i><i></i><b></b></div></div><div class="art-tree tree-one"><i></i><b></b></div><div class="art-tree tree-two"><i></i><b></b></div><div class="art-person"><i></i><b></b><em></em></div><div class="art-flag">✳</div><div class="art-shadow"></div></div>
+    </section>
+
+    <section class="stats-grid" id="publicSummary" aria-label="Community report summary">
+      <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-lilac">↗</span><span class="stat-label">Reports submitted</span></div><div class="stat-value" id="statTotal">0</div><div class="stat-foot"><span class="stat-dot dot-lilac"></span> All time in this browser</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-amber">◷</span><span class="stat-label">Under process</span></div><div class="stat-value" id="statProgress">0</div><div class="stat-foot"><span class="stat-dot dot-amber"></span> Being reviewed or worked on</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-green">✓</span><span class="stat-label">Resolved</span></div><div class="stat-value" id="statResolved">0</div><div class="stat-foot"><span class="stat-dot dot-green"></span> Closed with an update</div></article>
+      <article class="stat-card response-card"><div class="response-icon" aria-hidden="true">✦</div><div><div class="response-label">A little goes a long way</div><div class="response-copy">Every report helps make our neighbourhood safer and brighter.</div><a href="#how-it-works">See how it works <span aria-hidden="true">→</span></a></div></article>
+    </section>
+
+    <section class="admin-dashboard hidden" id="adminDashboard" aria-labelledby="adminDashboardTitle">
+      <div class="admin-dashboard-heading">
+        <div><div class="section-kicker">DEMO ADMINISTRATION</div><h2 id="adminDashboardTitle">Admin dashboard</h2><p>Review every report and update its status from the complaint cards below.</p></div>
+        <span class="admin-mode-label">Admin mode</span>
+      </div>
+      <div class="admin-metrics" aria-live="polite">
+        <article><span>Total reports</span><strong id="adminTotal">0</strong></article>
+        <article><span>Accepted</span><strong id="adminAccepted">0</strong></article>
+        <article><span>Under process</span><strong id="adminProgress">0</strong></article>
+        <article><span>Rejected</span><strong id="adminRejected">0</strong></article>
+        <article><span>Resolved</span><strong id="adminResolved">0</strong></article>
+      </div>
+    </section>
+
+    <section class="content-grid" id="grievances">
+      <div class="panel report-panel">
+        <div class="panel-heading"><div><div class="section-kicker">YOUR ACTIVITY</div><h2>Recent reports</h2><p id="reportIntro">Full details for every community issue.</p></div><button class="text-button" data-open-track>Track a report <span aria-hidden="true">→</span></button></div>
+        <div class="report-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search reports or ID..." aria-label="Search reports"></label><label class="select-wrap"><span class="visually-hidden">Filter by status</span><select id="statusFilter"><option value="all">All statuses</option><option value="Accepted">Accepted</option><option value="Under process">Under process</option><option value="Rejected">Rejected</option><option value="Resolved">Resolved</option></select></label></div>
+        <div class="report-list" id="reportList"></div>
+        <div class="empty-state hidden" id="emptyState"><span aria-hidden="true">◷</span><h3>No reports found</h3><p>Try a different search or submit your first community report.</p><button class="text-button" data-open-report>Submit a report <span aria-hidden="true">→</span></button></div>
+        <div class="panel-bottom"><span id="reportCount">Showing 0 reports</span><button class="text-button" data-open-report>＋ Submit another report</button></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel tip-panel"><div class="tip-graphic" aria-hidden="true"><span>✦</span><i></i><b></b></div><div class="section-kicker">A HELPFUL TIP</div><h3>Details make a difference</h3><p>Add a nearby landmark and a clear description. It helps the right team find and fix the issue sooner.</p><button class="tip-link" data-open-report>Make a report <span aria-hidden="true">→</span></button></div>
+        <div class="panel help-panel" id="how-it-works"><div class="help-title"><span class="help-icon" aria-hidden="true">?</span><div><div class="section-kicker">HERE TO HELP</div><h3>How it works</h3></div></div><div class="step"><span>01</span><div><strong>Tell us what happened</strong><p>Share the issue and where you spotted it.</p></div></div><div class="step"><span>02</span><div><strong>We find the right team</strong><p>Your report is routed to the right department.</p></div></div><div class="step"><span>03</span><div><strong>Stay in the loop</strong><p>Use your report ID to check progress.</p></div></div><button class="help-footer" data-open-track>Already have a report ID? <strong>Track it <span aria-hidden="true">→</span></strong></button><div class="help-faq"><h4>Quick help</h4><details><summary>What should I include?</summary><p>Choose the closest category, describe what you observed, and add a nearby landmark. Do not include passwords or sensitive personal information.</p></details><details><summary>How do I get a status update?</summary><p>Use your report ID with Track a report. Demo status updates are shown in the Updates panel on this device.</p></details><details><summary>Can I attach a photo or use GPS?</summary><p>GPS is requested once when you submit, after your browser asks permission. If you decline or it is unavailable, the address you entered is used. Opening a GPS map shares coordinates with OpenStreetMap.</p></details><div class="help-contact"><strong>Contact &amp; emergencies</strong><p>This demo has no live support desk and does not send reports to authorities. For emergencies, contact local emergency services.</p></div></div></div>
+      </aside>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="about-heading">
+        <div class="section-kicker">ABOUT CIVICDESK</div>
+        <h2 id="aboutTitle">A simple way to keep your community heard</h2>
+        <p>CivicDesk is a community-first demonstration portal for submitting local concerns and following their progress.</p>
+      </div>
+      <div class="about-columns">
+        <div class="about-column" role="group" aria-label="About CivicDesk, left column">
+          <article class="about-card">
+            <span class="about-icon" aria-hidden="true">＋</span>
+            <h3>What you can report</h3>
+            <p>Choose from roads and sidewalks, street lighting, waste and recycling, parks and public spaces, water and drainage, noise and public safety, or Other.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-icon about-icon-update" aria-hidden="true">✓</span>
+            <h3>Make your report useful</h3>
+            <p>Select a category and describe what happened in 10–500 characters. A street or nearby landmark helps make the location clear. Your name and location are optional.</p>
+            <button class="button button-primary about-action" type="button" data-open-report>Start a report <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="about-card">
+            <span class="about-icon about-icon-privacy" aria-hidden="true">⌖</span>
+            <h3>Photos and location</h3>
+            <p>You may attach up to 2 JPEG, PNG, WebP, or PDF files (512 KB each). GPS is optional and requested only when submitting; if unavailable, you can enter an address instead.</p>
+          </article>
+        </div>
+        <div class="about-column" role="group" aria-label="Updates and privacy, right column">
+          <article class="about-card">
+            <span class="about-icon about-icon-update" aria-hidden="true">↗</span>
+            <h3>Understand report statuses</h3>
+            <dl class="status-guide">
+              <div><dt><span class="status status-accepted">Accepted</span></dt><dd>Accepted for follow-up.</dd></div>
+              <div><dt><span class="status status-progress">Under process</span></dt><dd>Being reviewed or worked on.</dd></div>
+              <div><dt><span class="status status-rejected">Rejected</span></dt><dd>Not accepted; check tracking details for any note.</dd></div>
+              <div><dt><span class="status status-resolved">Resolved</span></dt><dd>Marked as resolved.</dd></div>
+            </dl>
+          </article>
+          <article class="about-card">
+            <span class="about-icon" aria-hidden="true">⌕</span>
+            <h3>Track reports and updates</h3>
+            <p>Keep your report ID after submitting. Use it to view the current status and status history. Updates and notifications are available in this browser.</p>
+            <button class="text-button about-track-action" type="button" data-open-track>Track a report <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="about-card">
+            <span class="about-icon about-icon-privacy" aria-hidden="true">⌑</span>
+            <h3>Demo and privacy information</h3>
+            <p>This is not an official government service. Reports are saved only in this browser and are not sent to authorities or support staff. Do not enter sensitive personal information. For emergencies, contact local emergency services.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip"><span class="trust-icon" aria-hidden="true">⌑</span><div><strong>Your privacy matters</strong><p>Your reports are saved only in this browser for this demonstration. Don't share sensitive personal details.</p></div><span class="trust-label"><span></span> PRIVATE &amp; SECURE</span></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href="#home"><img src="logo.svg" alt="" aria-hidden="true"><span class="footer-brand-name">CivicDesk</span><span class="footer-brand-note">A community-first demo project</span></a><div class="footer-links"><a href="#about">About CivicDesk</a><a href="#how-it-works">How it works</a><a href="#grievances">My reports</a></div><span class="footer-demo">Not an official government service</span></div></footer>
+
+  <dialog class="modal" id="reportModal" aria-labelledby="reportModalTitle"><div class="modal-head"><div><div class="section-kicker">HELP YOUR COMMUNITY</div><h2 id="reportModalTitle">Report an issue</h2><p>Tell us a little about what's going on.</p></div><button class="icon-button" data-close-modal aria-label="Close dialog">×</button></div><form id="reportForm"><div class="form-grid"><label class="field full-field">What's the issue about?<select name="category" required><option value="">Choose a category</option><option>Roads &amp; sidewalks</option><option>Street lighting</option><option>Waste &amp; recycling</option><option>Parks &amp; public spaces</option><option>Water &amp; drainage</option><option>Noise &amp; public safety</option><option>Other</option></select></label><div class="field"><label class="field-label" for="reportLocation">Where is it?</label><div class="location-control"><input id="reportLocation" name="location" maxlength="100" placeholder="Street, area or nearby landmark"><button class="location-button" id="useLocationButton" type="button">Use GPS</button></div><span class="field-hint" id="locationHint" aria-live="polite">On submit, your browser asks for one-time GPS permission. If denied, your address is used.</span></div><label class="field">Your name <span class="optional">(optional)</span><input name="name" maxlength="60" placeholder="Name"></label><label class="field full-field">Tell us more<textarea name="description" required minlength="10" maxlength="500" rows="4" placeholder="What did you notice? Include helpful details..."></textarea><span class="field-hint">Please don't include sensitive personal information.</span></label><label class="field full-field">Add photos or documents <span class="optional">(optional)</span><input id="reportAttachments" name="attachments" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple aria-describedby="attachmentHint"><span class="field-hint" id="attachmentHint" role="status">Up to 2 files, 512 KB each. JPEG, PNG, WebP or PDF. Saved in this browser.</span></label></div><div class="form-error hidden" id="formError" role="alert"></div><div class="modal-actions"><span><span aria-hidden="true">⌑</span> Demo data stays on this device</span><button class="button button-primary" type="submit">Submit report <span aria-hidden="true">→</span></button></div></form></dialog>
+
+  <dialog class="modal track-modal" id="trackModal" aria-labelledby="trackModalTitle"><div class="modal-head"><div><div class="section-kicker">REPORT STATUS</div><h2 id="trackModalTitle">Track your report</h2><p>Enter the report ID you received when submitting.</p></div><button class="icon-button" data-close-modal aria-label="Close dialog">×</button></div><form id="trackForm"><label class="field">Report ID<input name="trackingId" required placeholder="For example, CD-1024"></label><div class="form-error hidden" id="trackError" role="alert"></div><div class="track-result hidden" id="trackResult"></div><div class="modal-actions"><span><span aria-hidden="true">⌕</span> Find a report in this browser</span><button class="button button-primary" type="submit">Find report <span aria-hidden="true">→</span></button></div></form></dialog>
+
+  <dialog class="modal login-modal" id="loginModal" aria-labelledby="loginModalTitle">
+    <div class="login-panel">
+      <div class="modal-head"><div><div class="section-kicker">WELCOME BACK</div><h2 id="loginModalTitle">Sign in to CivicDesk</h2><p>Enter a demo Gmail ID and password to continue.</p></div><button class="icon-button" data-close-modal aria-label="Close dialog">×</button></div>
+      <form id="loginForm" autocomplete="off"><div class="login-demo-notice"><strong>Demo accounts — works in this browser only</strong><span>Citizen Gmail ID: <code>citizen.demo@gmail.com</code></span><span>Citizen password: <code>CivicDeskDemo2026!</code></span><span>Admin Gmail ID: <code>admin.demo@gmail.com</code></span><span>Admin password: <code>CivicAdminDemo2026!</code></span><small>No real Gmail account is checked. These demo credentials are not sent or saved.</small></div><label class="field login-field">Gmail ID<input name="email" type="email" inputmode="email" autocomplete="off" required placeholder="you@gmail.com"></label><label class="field login-field">Password<span class="password-control"><input name="password" type="password" autocomplete="off" required placeholder="Enter the demo password"><button class="password-toggle" type="button" id="passwordToggle" aria-label="Show password" aria-pressed="false">Show</button></span></label><div class="form-error hidden" id="loginMessage" role="alert"></div><div class="login-actions"><button class="button button-primary login-submit" type="submit">Sign in <span aria-hidden="true">→</span></button><button class="login-cancel" type="button" data-close-modal>Back to portal</button></div></form>
+    </div>
+    <aside class="login-illustration" aria-labelledby="loginIllustrationTitle">
+      <div class="login-art-copy"><span>YOUR COMMUNITY, YOUR VOICE</span><h3 id="loginIllustrationTitle">A better neighbourhood starts with being heard.</h3><p>Share local issues, follow updates, and help make your community a better place.</p></div>
+    </aside>
+  </dialog>
+  <dialog class="modal notifications-modal" id="notificationsModal" aria-labelledby="notificationsTitle"><div class="modal-head"><div><div class="section-kicker">IN-APP UPDATES</div><h2 id="notificationsTitle">Notifications</h2><p>Status and submission updates saved in this browser.</p></div><button class="icon-button" data-close-modal aria-label="Close notifications">×</button></div><div class="notifications-content"><div class="notification-list" id="notificationList" aria-live="polite"></div><p class="notification-disclaimer">Demo only: updates are not sent by email or WhatsApp.</p></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
